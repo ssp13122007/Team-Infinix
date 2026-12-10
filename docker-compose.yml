@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    container_name: ghost-paper-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ghost_paper_data:/data
+    environment:
+      - GHOST_DB_PATH=/data/ghost_paper.db
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: ghost-paper-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  ghost_paper_data:
